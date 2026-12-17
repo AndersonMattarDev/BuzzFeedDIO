@@ -1,1 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+  color-scheme: dark;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 280px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(100, 78, 210, 0.28), transparent 32rem),
+    #1f1147;
+  color: antiquewhite;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+

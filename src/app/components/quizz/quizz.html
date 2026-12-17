@@ -1,0 +1,46 @@
+<div class="quizz__container">
+  <div class="quizz_logo">
+    <img src="assets/imgs/logo.png" alt="BuzzFeed" />
+    <h3>{{ title }}</h3>
+  </div>
+
+  @if (!finished) {
+    <div
+      class="quizz_progress"
+      role="progressbar"
+      aria-label="Progresso do quiz"
+      [attr.aria-valuenow]="questionIndex + 1"
+      aria-valuemin="1"
+      [attr.aria-valuemax]="questionMaxIndex"
+    >
+      <span [style.width.%]="((questionIndex + 1) / questionMaxIndex) * 100"></span>
+    </div>
+
+    <div class="quizz_questions">
+      <span class="question_count">Pergunta {{ questionIndex + 1 }} de {{ questionMaxIndex }}</span>
+      <h2>{{ questionSelected.question }}</h2>
+    </div>
+  }
+
+  @if (!finished) {
+    <div class="quizz_options">
+      @for (option of questionSelected.options; track option.name) {
+        <button
+          type="button"
+          (click)="playerChoose(option.alias)"
+          class="btn-option"
+        >
+          {{ option.name }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (finished) {
+    <div class="quizz_results">
+      <h1>O seu resultado é:</h1>
+      <p>{{ answersSelected }}</p>
+      <button type="button" class="btn-restart" (click)="restart()">Recomeçar</button>
+    </div>
+  }
+</div>
